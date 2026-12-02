@@ -5,7 +5,7 @@ const router = Router();
 
 router.get('/', trabajadoresController.listarTrabajador);
 router.get('/:id', trabajadoresController.obtenerTrabajador);
-router.get('/:id', trabajadoresController.crearTrabajador);
-router.get('/:id', trabajadoresController.actualizarTrabajador);
+router.post('/', trabajadoresController.crearTrabajador);
+router.put('/:id', trabajadoresController.actualizarTrabajador);
 
 module.exports = router;

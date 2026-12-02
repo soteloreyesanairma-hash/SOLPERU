@@ -1,67 +1,88 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Trabajadores</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
-      crossorigin="anonymous"
-    />
-  </head>
-  <body>
-    <nav class="navbar md:navbar-expand bg-1">
-      <div class="container-fluid">
-        <h3>SOLPERÚ</h3>
-        <ul class="nav navbar-nav me-auto">
-          <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="index.html">INICIO</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="procesos.html">PROCESOS</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="trabajadores.html">TRABAJADORES</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="sufragio.html">SUFRAGIO</a>
-          </li>
-        </ul>
-      </div>
-    </nav>
-    <br />
-    <div class="container mt-4">
-      <!-- buscador -->
-      <form id="formBuscar" class="d-flex gap-2 mb-3">
-        <input type="text" id="buscarId" class="form-control" placeholder="escriba el ID" required/>
-        <button type="submit" class="btn-solid theme-secondary">Buscar</button>
-        <button type="button" id="mostrarTodos" class="btn-solid theme-secondary">Ver todos</button>
-      </form>
+<html lang="es">
 
-      <!-- tabla -->
-      <div class="table-responsive">
-        <table class="table table-striped table-hover">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>DNI</th>
-              <th>Nombres</th>
-              <th>Apellidos</th>
-            </tr>
-          </thead>
-          <tbody id="cuerpoTabla"></tbody>
-        </table>
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trabajadores</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous" />
+  <!-- nuestro CSS: siempre después de Bootstrap -->
+  <link rel="stylesheet" href="./css/trabajadores.css" />
+</head>
+
+<body>
+  <nav class="navbar md:navbar-expand bg-1">
+    <div class="container-fluid">
+      <h3>SOLPERÚ</h3>
+      <ul class="nav navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">INICIO</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="procesos.html">PROCESOS</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="trabajadores.html">TRABAJADORES</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="sufragio.html">SUFRAGIO</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <br />
+  <div class="container mt-4">
+    <!-- buscador + botón que abrirá el formulario flotante -->
+    <div class="d-flex gap-2 mb-3">
+      <form id="formBuscar" class="d-flex gap-2 flex-grow-1">
+        <input type="text" id="buscarId" class="form-control" placeholder="escriba el ID" required />
+        <button type="submit" class="btn-solid theme-secondary">Buscar</button>
+        <button type="button" id="mostrarTodos" class="btn-solid theme-secondary btn-claro">Ver todos</button>
+      </form>
+      <button type="button" id="abrirModal" class="btn-solid theme-secondary btn-acento">Nuevo trabajador</button>
     </div>
 
-    <!-- Bootstrap -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
-      crossorigin="anonymous"
-    ></script>
+    <!-- tabla -->
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>DNI</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoTabla"></tbody>
+      </table>
+    </div>
+  </div>
 
-    <script src="./js/trabajadores.js"></script>
-  </body>
+  <!-- formulario flotante -->
+  <div id="fondoModal" class="fondo-modal">
+    <div class="modal-caja">
+      <div class="modal-cabecera">
+        <h2 id="tituloModal">Nuevo trabajador</h2>
+      </div>
+      <form id="formTrabajador" class="modal-cuerpo">
+        <input type="text" id="dni" class="form-control mb-2" placeholder="DNI" maxlength="8" required />
+        <input type="text" id="nombres" class="form-control mb-2" placeholder="Nombres" required />
+        <input type="text" id="apellidos" class="form-control mb-3" placeholder="Apellidos" required />
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" id="cerrarModal" class="btn-solid theme-secondary btn-claro">Cancelar</button>
+          <button type="submit" id="btnGuardar"  class="btn-solid theme-secondary btn-acento">Registrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"></script>
+
+  <script src="./js/trabajadores.js"></script>
+</body>
+
 </html>

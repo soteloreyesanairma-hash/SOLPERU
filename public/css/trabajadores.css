@@ -1,0 +1,180 @@
+/* Se carga DESPUÉS de Bootstrap. Negro #111, blanco #fff y acento ámbar #f5a623 */
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: #f4f4f4;
+  color: #111;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- NAVBAR ---------- */
+nav.navbar {
+  background: #111;
+  padding: 14px 28px;
+  border-bottom: 3px solid #f5a623;
+}
+
+nav.navbar h3 {
+  margin: 0 32px 0 0;
+  color: #fff;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+nav.navbar .nav-link {
+  color: #ccc;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+
+nav.navbar .nav-link:hover {
+  color: #f5a623;
+}
+
+nav.navbar .nav-link.active {
+  color: #111;
+  background: #f5a623;
+}
+
+/* ---------- BOTONES ---------- */
+.btn-solid.theme-secondary {
+  padding: 8px 18px;
+  background: #111;
+  color: #fff;
+  border: 1px solid #111;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-solid.theme-secondary:hover {
+  background: #333;
+}
+
+/* botón principal: ámbar */
+.btn-solid.theme-secondary.btn-acento {
+  background: #f5a623;
+  color: #111;
+  border-color: #f5a623;
+}
+
+.btn-solid.theme-secondary.btn-acento:hover {
+  background: #d98e0b;
+  border-color: #d98e0b;
+}
+
+/* botón secundario: blanco */
+.btn-solid.theme-secondary.btn-claro {
+  background: #fff;
+  color: #111;
+  border: 1px solid #ccc;
+}
+
+.btn-solid.theme-secondary.btn-claro:hover {
+  background: #eee;
+}
+
+/* ---------- INPUTS ---------- */
+.form-control {
+  background: #fff;
+  color: #111;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #f5a623;
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.25);
+}
+
+/* ---------- TABLA (dentro de una tarjeta) ---------- */
+.table-responsive {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table th,
+.table td {
+  background: #fff;
+  color: #111;
+  box-shadow: none;
+  padding: 14px 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.table thead th {
+  background: #111;
+  color: #fff;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 3px solid #f5a623;
+}
+
+.table tbody tr:hover td {
+  background: #fff6e0;
+}
+
+/* ---------- MODAL (formulario flotante) ---------- */
+.fondo-modal {
+  display: none;              /* oculto por defecto */
+  position: fixed;            /* flota sobre la página */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.fondo-modal.abierto {
+  display: flex;              /* se muestra al agregar la clase "abierto" */
+}
+
+.modal-caja {
+  width: 90%;
+  max-width: 420px;
+  background: #fff;
+  color: #111;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.modal-cabecera {
+  padding: 16px 24px;
+  background: #111;
+  color: #fff;
+  border-bottom: 3px solid #f5a623;
+}
+
+.modal-cabecera h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.modal-cuerpo {
+  padding: 24px;
+}
+
+/* ---------- BOTÓN PEQUEÑO (Editar en la tabla) ---------- */
+.btn-solid.theme-secondary.btn-pequeno {
+  padding: 4px 14px;
+  font-size: 13px;
+}

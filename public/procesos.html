@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,6 +10,8 @@
       integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
       crossorigin="anonymous"
     />
+    <!-- CSS propio de esta pantalla: siempre después de Bootstrap -->
+    <link rel="stylesheet" href="./css/procesos.css" />
   </head>
   <body>
     <nav class="navbar md:navbar-expand bg-1">
@@ -20,7 +22,7 @@
             <a class="nav-link" href="index.html">INICIO</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" active aria-current="page" href="procesos.html">PROCESOS</a>
+            <a class="nav-link active" aria-current="page" href="procesos.html">PROCESOS</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="trabajadores.html">TRABAJADORES</a>
@@ -35,14 +37,14 @@
     <div class="container mt-4">
       <!-- buscador -->
       <form id="formBuscar" class="d-flex gap-2 mb-3">
-        <input type="text" id="buscarId" class="form-control" placeholder="escriba el ID" required/>
+        <input type="text" id="buscarId" class="form-control" placeholder="escriba el ID" required />
         <button type="submit" class="btn-solid theme-secondary">Buscar</button>
-        <button type="button" id="mostrarTodos" class="btn-solid theme-secondary">Ver todos</button>
+        <button type="button" id="mostrarTodos" class="btn-solid theme-secondary btn-claro">Ver todos</button>
       </form>
 
       <!-- tabla -->
       <div class="table-responsive">
-        <table class="table table-striped table-hover">
+        <table class="table">
           <thead>
             <tr>
               <th>Id</th>
@@ -58,7 +60,8 @@
 
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
-      crossorigin="anonymous"></script>
+      crossorigin="anonymous"
+    ></script>
 
     <script src="./js/procesos.js"></script>
   </body>

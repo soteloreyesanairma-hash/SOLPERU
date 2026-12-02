@@ -17,7 +17,7 @@ const validarCampos = ({ dni, nombres, apellidos } = {}) => {
 
 const listarTrabajador = async (req, res) => {
     try {
-        const [trabajadores] = await pool.query(`SELECT ${CAMPOS} FROM trabajadores ORDER BY id`)
+        const [trabajadores] = await pool.query(`SELECT ${CAMPOS} FROM trabajadores ORDER BY id_trabajador`)
         res.status(200).json({
             ok: true,
             total: trabajadores.length,
@@ -44,7 +44,7 @@ const obtenerTrabajador = async (req, res) => {
             })
         }
 
-        const [registro] = await pool.execute(`SELECT * FROM trabajadores WHERE id = ?`, [id])
+        const [registro] = await pool.execute(`SELECT * FROM trabajadores WHERE id_trabajador = ?`, [id])
         if (registro.length === 0) {
             return res.status(404).json({
                 ok: false,
@@ -85,6 +85,14 @@ const crearTrabajador = async (req, res) => {
             id: registro.insertId
         })
     } catch (e) {
+        //El DNI es UNIQUE en la tabla: MySQL avisa con este código si se repite
+        if (e.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({
+                ok: false,
+                message: 'Ya existe un trabajador con ese DNI'
+            })
+        }
+
         console.error(e)
         res.status(500).json({
             ok: false,
@@ -116,7 +124,7 @@ const actualizarTrabajador = async (req, res) => {
         }
 
         //¿Y si el ID no existe?
-        const [existe] = await pool.execute('SELECT id FROM trabajadores WHERE id = ?', [id])
+        const [existe] = await pool.execute('SELECT id_trabajador FROM trabajadores WHERE id_trabajador = ?', [id])
         if (existe.length === 0) {
             return res.status(404).json({
                 ok: false,
@@ -125,7 +133,7 @@ const actualizarTrabajador = async (req, res) => {
         }
 
         //Finalmente actualizaremos...
-        const consulta = 'UPDATE trabajadores SET dni=?, nombre=?, apellidos=? WHERE id=?'
+        const consulta = 'UPDATE trabajadores SET dni=?, nombres=?, apellidos=? WHERE id_trabajador=?'
         const { dni, nombres, apellidos } = req.body
         const [resultado] = await pool.execute(consulta, [dni, nombres, apellidos, id])
 
@@ -134,6 +142,13 @@ const actualizarTrabajador = async (req, res) => {
             filasAfectadas: resultado.affectedRows
         })
     } catch (e) {
+        if (e.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({
+                ok: false,
+                message: 'Ya existe un trabajador con ese DNI'
+            })
+        }
+
         console.error(e)
         res.status(500).json({
             ok: false,
